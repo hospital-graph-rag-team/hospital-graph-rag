@@ -1,10 +1,13 @@
 # ClinicalGraph 2.0 — Hospital Graph RAG & Clinical Intelligence Platform
 
+[![Live Demo (Vercel)](https://img.shields.io/badge/Live%20Demo-Vercel-000000.svg?logo=vercel)](https://clinicalgraph-web.vercel.app)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/)
 [![FastAPI](https://img.shields.io/badge/backend-FastAPI-009688.svg)](https://fastapi.tiangolo.com/)
 [![Next.js 15](https://img.shields.io/badge/frontend-Next.js%2015-000000.svg)](https://nextjs.org/)
 [![Neo4j AuraDB](https://img.shields.io/badge/neo4j-AuraDB-018bff.svg)](https://neo4j.com/cloud/platform/auradb/)
 [![Groq LLM](https://img.shields.io/badge/groq-gpt--oss--120b-orange.svg)](https://groq.com/)
+
+**Live Deployment (Vercel):** [https://clinicalgraph-web.vercel.app](https://clinicalgraph-web.vercel.app)
 
 > **Academic Demonstration Notice:** This system is an academic demonstration developed on synthetic hospital data. It does not contain Protected Health Information (PHI) and is strictly not intended for clinical decision-making, individual diagnosis, or treatment prescription.
 
@@ -197,10 +200,10 @@ npm run build
 
 ## 8. Cloud Deployment (Vercel-Only Free Hobby Hosting)
 
-ClinicalGraph 2.0 deploys entirely on **Vercel Hobby (free tier)** across two separate Vercel projects without requiring credit card verification:
+ClinicalGraph 2.0 is deployed on **Vercel Hobby (free tier)** across two separate Vercel projects without requiring credit card verification:
 
-- **Backend Project (`clinicalgraph-api`):** Root directory `.`, configured via [pyproject.toml](pyproject.toml) (`[tool.vercel] entrypoint = "backend.main:app"`) and [.vercelignore](.vercelignore) (excludes frontend, Streamlit, tests, and CSVs).
-- **Frontend Project (`clinicalgraph-web`):** Root directory `apps/web`, Next.js App Router, configured with `BACKEND_URL` pointing to `clinicalgraph-api`, matching `BACKEND_API_TOKEN`, and optional `DEMO_ACCESS_CODE`.
+- **Live Web App (`clinicalgraph-web`):** [https://clinicalgraph-web.vercel.app](https://clinicalgraph-web.vercel.app) — Root directory `apps/web`, Next.js App Router, configured with `BACKEND_URL` pointing to `clinicalgraph-api`, matching `BACKEND_API_TOKEN`, and optional `DEMO_ACCESS_CODE`.
+- **Backend API (`clinicalgraph-api`):** [https://clinicalgraph-api.vercel.app](https://clinicalgraph-api.vercel.app) — Root directory `.`, configured via [pyproject.toml](pyproject.toml) (`[tool.vercel] entrypoint = "backend.main:app"`) and [.vercelignore](.vercelignore) (excludes frontend, Streamlit, tests, and CSVs).
 - **Optional Render Fallback:** [render.yaml](render.yaml) is preserved if Render hosting is ever needed later.
 
 See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for complete Vercel CLI commands, environment variable tables, Hobby limitations, private GitHub organization details, and troubleshooting.
